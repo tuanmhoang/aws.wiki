@@ -30,4 +30,13 @@ Click to Connect to know how to connect to the instance
 ![ec2_7](https://user-images.githubusercontent.com/37680968/135198971-cb1f44f8-56af-46b2-843c-2775c4626059.PNG)
 * Reference for Windows using Putty: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/putty.html
 
+* When you use Putty, you may have this issue
+
+![ec2_8](https://user-images.githubusercontent.com/37680968/135201434-aee290c8-aaa3-4e4c-a575-4eb400071023.PNG)
+
+=> Notice that the message **putty key format to new**. To  fix this, check https://superuser.com/questions/1647896/putty-key-format-too-new-when-using-ppk-file-for-putty-ssh-key-authentication and it should fix the problem
+
+![ec2_9](https://user-images.githubusercontent.com/37680968/135201657-c525571a-8c28-434f-a539-8bd032b20eec.PNG)
+
+
 
