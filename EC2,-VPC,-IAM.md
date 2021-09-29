@@ -1,8 +1,5 @@
-# 1. Setup users
-## 1.1 Setup EC2 admins
-## 1.2 Setup RDS admins
-# 2. Setup services
-## 2.1 Setup EC2
+# 1. Setup services
+## 1.1 Setup EC2
 Choose Launch Instance
 
 ![ec2_1](https://user-images.githubusercontent.com/37680968/135194186-9a81eec8-ab4f-4449-89b6-82074c3379b8.png)
