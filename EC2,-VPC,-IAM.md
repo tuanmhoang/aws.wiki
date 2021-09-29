@@ -39,5 +39,18 @@ Click to Connect to know how to connect to the instance
 
 ![ec2_9](https://user-images.githubusercontent.com/37680968/135201657-c525571a-8c28-434f-a539-8bd032b20eec.PNG)
 
+## 1.2 Setup user to connect to EC2
 
+Reference: https://aws.amazon.com/premiumsupport/knowledge-center/new-user-accounts-linux-instance/
 
+Steps to do:
+1. Generate key pair
+1. Import key pair on aws console
+1. Create new user on EC2. Example: ec2admin
+1. Add the key to that newly created user
+1. Use putty to connect
+
+![user_4](https://user-images.githubusercontent.com/37680968/135298898-16163aa6-c3d3-4da3-952d-e3715b73aa4a.PNG)
+
+# Notes
+Remember to turn off/stop EC2 instance when not use to save money if use for studying purpose
