@@ -10,6 +10,10 @@ Go to IAM > Add user > Next > In **Add user to group** select the group > Next >
 
 After creating user, the user can login with the given URL by Amazon.
 
+Once user created, go to Security Credentials tab to create access key. More details: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_access-keys.html
+
+![user_3](https://user-images.githubusercontent.com/37680968/135229606-44fc7817-1259-4e14-892a-2a3942def7d6.PNG)
+
 **Notes**
 
 Should create IAM user with AdministratorAccess instead of using admin user.
