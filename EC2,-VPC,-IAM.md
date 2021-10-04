@@ -33,7 +33,7 @@ Click to Connect to know how to connect to the instance
 
 * When you use Putty, you may have this issue
 
-![ec2_8](https://user-images.githubusercontent.com/37680968/135201434-aee290c8-aaa3-4e4c-a575-4eb400071023.PNG)
+![new](https://user-images.githubusercontent.com/37680968/135820214-5a44ab7b-9477-41ac-8107-f7a5290e7a34.png)
 
 => Notice that the message **putty key format to new**. To  fix this, check https://superuser.com/questions/1647896/putty-key-format-too-new-when-using-ppk-file-for-putty-ssh-key-authentication and it should fix the problem
 
