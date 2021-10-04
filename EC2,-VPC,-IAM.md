@@ -52,5 +52,44 @@ Steps to do:
 
 ![user_4](https://user-images.githubusercontent.com/37680968/135298898-16163aa6-c3d3-4da3-952d-e3715b73aa4a.PNG)
 
+## Setup VPC
+
+Reference: 
+* https://www.youtube.com/watch?v=gUesnoDzNr4
+* https://www.youtube.com/watch?v=bGDMeD6kOz0
+* https://www.youtube.com/watch?v=AcrDXd8csKE
+* https://stackoverflow.com/questions/51734945/cidr-address-is-not-within-cidr-address-from-vpc
+
+Sample:
+
+![rds_5](https://user-images.githubusercontent.com/37680968/135791442-dd63a8ae-4939-4089-875d-1ea073a8ab46.PNG)
+
+Steps to do:
+1. create vpc
+2. create internet gateway
+3. attach internet gateway to vpc
+4. create subnets
+* public subnet
+* private subnet
+5. create route tables
+* public route tables
+* private route tables
+* config routes
+* config subnet asociations
+6. create security groups
+* edit inbound rules
+7. create network ACLs
+* edit inbound rules
+8. create EC2s
+* public EC2
+9. private EC2/ RDS
+
 # Notes
 Remember to turn off/stop EC2 instance when not use to save money if use for studying purpose
+
+Cannot find a valid baseurl for repo: amzn2-core/2/x86_64
+
+Refer: https://stackoverflow.com/questions/20822021/amazon-ec2-instance-cant-update-or-use-yum
+
+![general](https://user-images.githubusercontent.com/37680968/135566897-a898dce7-994d-4f47-b3d3-b4e5927cd632.PNG)
+
