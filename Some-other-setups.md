@@ -1,6 +1,7 @@
 ## AWS CLI
 
 What is AWS CLI: https://aws.amazon.com/cli/?nc1=h_ls
+
 How to install on Windows: https://docs.aws.amazon.com/cli/latest/userguide/install-cliv2-windows.html
 
 ## EC2
