@@ -136,6 +136,22 @@ And verify the result
 
 ![image](https://user-images.githubusercontent.com/37680968/136703342-51d5e445-35e5-4e0d-94ba-b92b739babc6.png)
 
+## 4. RDS
+
+RDS backup: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithAutomatedBackups.html
+
+![image](https://user-images.githubusercontent.com/37680968/136703711-a7f8bb18-d0ee-46b9-a002-8e5e6babb9bc.png)
+
+To get an email on RDS change, go to RDS > Event subscription
+
+![image](https://user-images.githubusercontent.com/37680968/136705087-d7b466d8-58e5-4e15-8fbe-3dbc2b0395c4.png)
+
+An email will send to your email to confirm subscription
+
+![image](https://user-images.githubusercontent.com/37680968/136705453-e7672c8c-e66e-48ac-993f-d0a38d643b7f.png)
+
+![image](https://user-images.githubusercontent.com/37680968/136705688-b349c964-ef02-4e74-b6ea-f1e112e648d2.png)
+
 # Notes
 Remember to turn off/stop EC2 instance when not use to save money if use for studying purpose
 
