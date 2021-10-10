@@ -52,7 +52,7 @@ Steps to do:
 
 ![user_4](https://user-images.githubusercontent.com/37680968/135298898-16163aa6-c3d3-4da3-952d-e3715b73aa4a.PNG)
 
-## Setup VPC
+## 2. Setup VPC
 
 Reference: 
 * https://www.youtube.com/watch?v=gUesnoDzNr4
@@ -84,12 +84,64 @@ Steps to do:
 * public EC2
 9. private EC2/ RDS
 
+## 3. Springboot app
+
+Since the purpose is to use RDS, docker can be used for local testing, run `docker compose up`
+
+**application.yml**
+
+```
+server:
+    port: ${svport}
+spring:
+    datasource:
+        password: ${dbpassword}
+        url: ${dburl}
+        username: ${dbuser}
+    jpa: 
+        hibernate:
+            hibernate:
+                ddl-auto: update
+            database-platform: ${dbplatform}
+    liquibase:
+        change-log: classpath:db/changelog/changelog-master.yml
+        enabled: true
+```
+
+To run the app, 
+
+1. Use WinSCP to copy the jar file to EC2 and run 
+
+`java -jar jmp-service-rest-0.0.1-SNAPSHOT.jar --svport=<svport> --dbpassword=<dbpassword> --dburl=<dburl> --dbuser=<dbuser> --dbplatform=<dbplatform>`
+
+2. Use code deploy: https://aws.amazon.com/getting-started/tutorials/deploy-code-vm/
+
+After deploying, can use `{{baseurl}}/v1/check` to check if the service is up
+
+For testing, can setup Postman client to test
+
+![image](https://user-images.githubusercontent.com/37680968/136703122-3487dd1d-ce38-494f-be48-03f578e308c0.png)
+
+And verify the result
+
+![image](https://user-images.githubusercontent.com/37680968/136703170-4825d33f-84d1-41a8-9b56-1b7aa976121a.png)
+
+![image](https://user-images.githubusercontent.com/37680968/136703184-1c355622-54ac-4d87-87a2-3189c725d0dc.png)
+
+We can also use putty to connect to EC2 > login RDS to check the result.
+
+To login to RDS from EC2: `psql --host=<host> --username=<username> --dbname=<dbname>`
+
+And verify the result
+
+![image](https://user-images.githubusercontent.com/37680968/136703342-51d5e445-35e5-4e0d-94ba-b92b739babc6.png)
+
 # Notes
 Remember to turn off/stop EC2 instance when not use to save money if use for studying purpose
 
 Cannot find a valid baseurl for repo: amzn2-core/2/x86_64
 
-Refer: https://stackoverflow.com/questions/20822021/amazon-ec2-instance-cant-update-or-use-yum
+Reference: https://stackoverflow.com/questions/20822021/amazon-ec2-instance-cant-update-or-use-yum
 
 ![general](https://user-images.githubusercontent.com/37680968/135566897-a898dce7-994d-4f47-b3d3-b4e5927cd632.PNG)
 
