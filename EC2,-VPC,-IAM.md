@@ -1,5 +1,7 @@
 # 1. Setup services
-## 1.1 Setup EC2
+## 1. Setup EC2
+### 1.1 EC2 
+
 Choose Launch Instance
 
 ![ec2_1](https://user-images.githubusercontent.com/37680968/135194186-9a81eec8-ab4f-4449-89b6-82074c3379b8.png)
@@ -39,7 +41,7 @@ Click to Connect to know how to connect to the instance
 
 ![ec2_9](https://user-images.githubusercontent.com/37680968/135201657-c525571a-8c28-434f-a539-8bd032b20eec.PNG)
 
-## 1.2 Setup user to connect to EC2
+### 1.2 Setup user to connect to EC2
 
 Reference: https://aws.amazon.com/premiumsupport/knowledge-center/new-user-accounts-linux-instance/
 
