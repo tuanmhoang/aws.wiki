@@ -1,9 +1,9 @@
-Reference: 
+## Reference: 
 * https://www.youtube.com/watch?v=j88icq7JArI
 * https://docs.aws.amazon.com/dms/latest/userguide/CHAP_Target.DynamoDB.html
 * https://docs.aws.amazon.com/dms/latest/userguide/CHAP_Tasks.CustomizingTasks.TaskSettings.ErrorHandling.html
 
-Steps to do:
+## Steps to do:
 
 1. create IAM Policy
 
@@ -84,7 +84,7 @@ Table mapping
 						"target-attribute-name": "UserName",
 						"attribute-type": "scalar",
 						"attribute-sub-type": "string",
-						"value": "${name}, ${surname}"
+						"value": "${id}, ${name} ${surname}"
 					},
 					{
 						"target-attribute-name": "DoB",
@@ -138,14 +138,28 @@ I use a workaround by renaming the table "user" to something else
 
 ![image](https://user-images.githubusercontent.com/37680968/137661052-9d313536-8b4a-4177-bec2-4404182dcfdf.png)
 
-But still got error. I need to find another way.
+But still got error. After checking the log, I found the reason
 
-Result:
+![image](https://user-images.githubusercontent.com/37680968/137674392-19b32bf2-2e6b-46b3-9017-027f7114c279.png)
 
-TO BE UPDATED...
+I need to update the policy because I changed the table name and after changing the policy, I run the task again
 
-To analyze in case of error, need to turn on cloud watch: https://aws.amazon.com/premiumsupport/knowledge-center/dms-task-error-status/
+![image](https://user-images.githubusercontent.com/37680968/137674621-851b2118-a06d-481a-9e7c-ddc917ffcbfb.png)
+
+### Result:
+
+Check DynamoDb, there are 2 migrated tables
+
+![image](https://user-images.githubusercontent.com/37680968/137674732-c4db729d-efe3-46b1-8f8e-611a4016759e.png)
+
+And the tables also have data
+
+![image](https://user-images.githubusercontent.com/37680968/137674812-54f2ff78-ad7d-4a5b-b07e-18b72dd09b6e.png)
+
+![image](https://user-images.githubusercontent.com/37680968/137674828-81b9fba4-9fb3-4548-bef4-e454df205c13.png)
 
 # Notes:
 
 If cannot login putty, remember to check security group, because with dynamic IP, when the admin choose <my IP>, it may cause connection time out: https://stackoverflow.com/questions/33125410/unable-to-connect-to-amazon-ec2-instance-via-putty
+
+To analyze in case of error, need to turn on cloud watch: https://aws.amazon.com/premiumsupport/knowledge-center/dms-task-error-status/
