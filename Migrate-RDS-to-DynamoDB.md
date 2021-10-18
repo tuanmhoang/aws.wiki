@@ -47,49 +47,47 @@ Table mapping
 			"rule-name": "1",
 			"object-locator": {
 				"schema-name": "public",
-				"table-name": "user"
+				"table-name": "user_info"
+			},
+			"rule-action": "include"
+		},
+		{
+			"rule-type": "selection",
+			"rule-id": "2",
+			"rule-name": "2",
+			"object-locator": {
+				"schema-name": "public",
+				"table-name": "subscription"
 			},
 			"rule-action": "include"
 		},
 		{
 			"rule-type": "object-mapping",
-			"rule-id": "2",
-			"rule-name": "TransformToDDB",
+			"rule-id": "3",
+			"rule-name": "MapTblUser",
 			"rule-action": "map-record-to-record",
 			"object-locator": {
 				"schema-name": "public",
-				"table-name": "user"
+				"table-name": "user_info"
 			},
-			"target-table-name": "user_t",
+			"target-table-name": "user_info_t",
 			"mapping-parameters": {
-				"partition-key-name": "UserId",
+				"partition-key-name": "UserName",
 				"exclude-columns": [
 					"id",
 					"name",
 					"surname",
 					"birthday"
 				],
-				"attribute-mappings": [
-					{
-						"target-attribute-name": "UserId",
-						"attribute-type": "scalar",
-						"attribute-sub-type": "number",
-						"value": "${id}"
-					},
+				"attribute-mappings": [					
 					{
 						"target-attribute-name": "UserName",
 						"attribute-type": "scalar",
 						"attribute-sub-type": "string",
-						"value": "${name}"
+						"value": "${name}, ${surname}"
 					},
 					{
-						"target-attribute-name": "UserSurname",
-						"attribute-type": "scalar",
-						"attribute-sub-type": "string",
-						"value": "${surname}"
-					},
-					{
-						"target-attribute-name": "UserBirthday",
+						"target-attribute-name": "DoB",
 						"attribute-type": "scalar",
 						"attribute-sub-type": "string",
 						"value": "${birthday}"
@@ -98,19 +96,9 @@ Table mapping
 			}
 		},
 		{
-			"rule-type": "selection",
-			"rule-id": "3",
-			"rule-name": "3",
-			"object-locator": {
-				"schema-name": "public",
-				"table-name": "subscription"
-			},
-			"rule-action": "include"
-		},
-		{
 			"rule-type": "object-mapping",
 			"rule-id": "4",
-			"rule-name": "TransformToDDB",
+			"rule-name": "MapTblUserSubs",
 			"rule-action": "map-record-to-record",
 			"object-locator": {
 				"schema-name": "public",
@@ -118,30 +106,18 @@ Table mapping
 			},
 			"target-table-name": "subscription_t",
 			"mapping-parameters": {
-				"partition-key-name": "SubscriptionId",
+				"partition-key-name": "SubscriptionInfo",
 				"exclude-columns": [
 					"id",
-					"start_date",
-					"user_id"
+					"user_id",
+					"start_date"
 				],
-				"attribute-mappings": [
+				"attribute-mappings": [					
 					{
-						"target-attribute-name": "SubscriptionId",
-						"attribute-type": "scalar",
-						"attribute-sub-type": "number",
-						"value": "${id}"
-					},
-					{
-						"target-attribute-name": "StartDt",
+						"target-attribute-name": "SubscriptionInfo",
 						"attribute-type": "scalar",
 						"attribute-sub-type": "string",
-						"value": "${start_date}"
-					},
-					{
-						"target-attribute-name": "UID",
-						"attribute-type": "scalar",
-						"attribute-sub-type": "string",
-						"value": "${user_id}"
+						"value": "${user_id}, ${start_date}"
 					}
 				]
 			}
@@ -154,8 +130,21 @@ Source:
 
 ![image](https://user-images.githubusercontent.com/37680968/137639037-02b4617f-ebb9-40b6-b5bc-469ed57a49eb.png)
 
+I am having error on table user and I think "user" is a special word in postgres, check on google: **postgres reserved words**, migration might cause an error 
+
+![image](https://user-images.githubusercontent.com/37680968/137660970-045b52d9-16b2-46d0-a314-a17f74597119.png)
+
+I use a workaround by renaming the table "user" to something else
+
+![image](https://user-images.githubusercontent.com/37680968/137661052-9d313536-8b4a-4177-bec2-4404182dcfdf.png)
+
+But still got error. I need to find another way.
+
 Result:
 
+TO BE UPDATED...
+
+To analyze in case of error, need to turn on cloud watch: https://aws.amazon.com/premiumsupport/knowledge-center/dms-task-error-status/
 
 # Notes:
 
