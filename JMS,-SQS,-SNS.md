@@ -3,6 +3,8 @@ Reference:
 * [2] https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-jms-code-examples.html
 * [3] https://docs.aws.amazon.com/sdk-for-java/v1/developer-guide/examples-sqs-messages.html
 * [4] https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-jms-code-examples.html
+* [5] https://aws.amazon.com/getting-started/hands-on/filter-messages-published-to-topics/
+* [6] https://docs.aws.amazon.com/sdk-for-java/latest/developer-guide/examples-simple-notification-service.html
 
 # Send message to SQS
 
