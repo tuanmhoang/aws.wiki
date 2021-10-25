@@ -5,6 +5,7 @@ Reference:
 * [4] https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-jms-code-examples.html
 * [5] https://aws.amazon.com/getting-started/hands-on/filter-messages-published-to-topics/
 * [6] https://docs.aws.amazon.com/sdk-for-java/latest/developer-guide/examples-simple-notification-service.html
+* [7] https://docs.aws.amazon.com/sns/latest/dg/sns-subscription-filter-policies.html
 
 # Send message to SQS
 
@@ -46,3 +47,20 @@ Click to Poll for messages to get the message
 Select the message to check and View details
 
 ![image](https://user-images.githubusercontent.com/37680968/138239771-59ef1464-5783-4c6c-8585-b3ef149d9b81.png)
+
+Steps
+
+1. Create SQS
+
+2. Create SNS topic with subscribed SQS, SQS subscribe to the topic
+
+3. Use filter **Subscription filter policy** of SNS to filter to correct SQS
+
+Sample filter
+```
+{
+  "order_status": [
+    "accepted"
+  ]
+}
+```
