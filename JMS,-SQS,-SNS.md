@@ -64,3 +64,28 @@ Sample filter
   ]
 }
 ```
+## To write file to S3
+
+Reference:
+* https://docs.aws.amazon.com/AmazonS3/latest/userguide/uploading-downloading-objects.html
+
+## Update a file to S3
+* https://stackoverflow.com/questions/33106248/updating-a-file-in-amazon-s3-bucket/33106542
+
+## Read a file from S3
+* https://stackoverflow.com/questions/28568635/read-aws-s3-file-to-java-code
+
+### For easy getting a property from Json:
+
+```
+<dependency>
+    <groupId>org.json</groupId>
+    <artifactId>json</artifactId>
+    <version>20210307</version>
+</dependency>
+```
+Code sample
+```
+JSONObject jsonObject = new JSONObject(jsonString);
+String timeStamp = jsonObject.getString("Timestamp")
+```
