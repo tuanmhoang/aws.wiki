@@ -89,3 +89,38 @@ Code sample
 JSONObject jsonObject = new JSONObject(jsonString);
 String timeStamp = jsonObject.getString("Timestamp")
 ```
+To create event to notify when the files change:
+
+Select bucket > Properties > Create event notification
+
+Problem may have when create notification
+
+![image](https://user-images.githubusercontent.com/37680968/138993287-868e23cb-6a1b-4c92-9c8d-03b63ff4bb60.png)
+
+Notice that Amazon has a warning
+
+![image](https://user-images.githubusercontent.com/37680968/138993577-4f93d95d-5edc-4e0c-9867-9470d74960d6.png)
+
+Reference: https://docs.aws.amazon.com/AmazonS3/latest/userguide/NotificationHowTo.html
+
+To add config, refer: 
+* https://docs.aws.amazon.com/AmazonS3/latest/userguide/ways-to-add-notification-config-to-bucket.html
+* https://docs.aws.amazon.com/AmazonS3/latest/userguide/notification-content-structure.html
+* https://docs.aws.amazon.com/AmazonS3/latest/userguide/grant-destinations-permissions-to-s3.html
+
+Go to SQS > Select queue > Policies > Add more config to the current policy
+```
+"Condition": {
+      "ArnLike": { "aws:SourceArn": "arn:aws:s3:*:*:awsexamplebucket1" },
+      "StringEquals": { "aws:SourceAccount": "bucket-owner-account-id" }
+   }
+```
+and notice this part as well, please refer to Amazon documentation: https://docs.aws.amazon.com/AmazonS3/latest/userguide/ways-to-add-notification-config-to-bucket.html#step2-enable-notification
+
+```
+"Principal": {
+    "Service": "s3.amazonaws.com"  
+   },
+```
+
+To customize the event message, read: https://docs.aws.amazon.com/AmazonS3/latest/userguide/notification-content-structure.html
