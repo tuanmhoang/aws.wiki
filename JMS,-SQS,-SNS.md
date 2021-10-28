@@ -125,7 +125,12 @@ and notice this part as well, please refer to Amazon documentation: https://docs
 
 To customize the event message, read: https://docs.aws.amazon.com/AmazonS3/latest/userguide/notification-content-structure.html
 
-To avoid showing ARN, can get it by code. Refer to: https://stackoverflow.com/questions/36721014/aws-sns-how-to-get-topic-arn-by-topic-name and https://stackoverflow.com/questions/36487577/aws-sns-get-topic-by-name/38088028#38088028, we can call the `create` method, if the topic exists, it return the existing one. We can try something like this to get the topic arn.
+To avoid showing full ARN (including id, etc.), can get it by code. Refer to: 
+* https://stackoverflow.com/questions/36721014/aws-sns-how-to-get-topic-arn-by-topic-name 
+* https://stackoverflow.com/questions/36487577/aws-sns-get-topic-by-name/38088028#38088028
+
+we can call the `create` method, if the topic exists, it return the existing one. We can try something like this to get the topic arn.
+
 ```
     private String getSnsTopicArnByTopicName(String topicName) throws AmazonSNSException {
         CreateTopicRequest request = new CreateTopicRequest(topicName);
