@@ -62,3 +62,69 @@ Example to config IAM policy from Amazon
 }
 ```
 
+Tips to work
+
+1. Create lambda
+2. Create API gateway
+3. Test lambda
+3.1 If success --> OK
+3.2 If fail --> check cloud watch, could be policy or implementation, etc.
+4. Integrate gateway and lambda
+4.1. If success --> OK
+4.2. If fail --> something wrong with gateway or implementation
+
+Exception
+
+```
+name cannot be null: java.lang.IllegalArgumentException
+java.lang.IllegalArgumentException: name cannot be null
+	at com.amazonaws.util.ValidationUtils.assertNotNull(ValidationUtils.java:37)
+	at com.amazonaws.services.dynamodbv2.document.ItemUtils.checkInvalidAttribute(ItemUtils.java:597)
+	at com.amazonaws.services.dynamodbv2.document.internal.InternalUtils.checkInvalidAttribute(InternalUtils.java:323)
+	at com.amazonaws.services.dynamodbv2.document.Item.withString(Item.java:108)
+	at com.tuanhm.aws.lambda.product.service.DataService.uploadProduct(DataService.java:23)
+	at com.tuanhm.aws.lambda.product.UploadProductHandler.handleRequest(UploadProductHandler.java:27)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(Unknown Source)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(Unknown Source)
+	at java.base/java.lang.reflect.Method.invoke(Unknown Source)
+```
+
+Refer to https://stackoverflow.com/questions/41796355/aws-error-downloading-object-from-s3-profile-file-cannot-be-null
+
+API gateway model
+
+```
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "title" : "ProductRequest",
+  "type" : "object",
+   "properties": {
+        "id": { "type": "number" },
+        "name": { "type": "string" },
+        "price": { "type": "number" },
+        "imgUrl": { "type": "string" }
+   }
+}
+```
+Reference: https://docs.aws.amazon.com/apigateway/latest/developerguide/models-mappings.html#models-mappings-models
+
+Config for gateway
+
+![image](https://user-images.githubusercontent.com/37680968/139876197-2d334ccb-20cf-4294-8eca-f01df5bcb68e.png)
+
+![image](https://user-images.githubusercontent.com/37680968/139877409-509f1e3c-806e-476b-9672-52a2695f31ab.png)
+
+![image](https://user-images.githubusercontent.com/37680968/139877559-5b023ae9-7ee8-433d-9a5b-6f057977800a.png)
+
+After config, deploy API > create stage
+
+Error
+
+```
+{
+    "message": "Missing Authentication Token"
+}
+```
+
+This could because the URL is incorrect, try to check https://stackoverflow.com/questions/39655048/missing-authentication-token-while-accessing-api-gateway
