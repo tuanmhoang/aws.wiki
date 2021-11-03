@@ -128,3 +128,10 @@ Error
 ```
 
 This could because the URL is incorrect, try to check https://stackoverflow.com/questions/39655048/missing-authentication-token-while-accessing-api-gateway
+
+## DynamoDb trigger lambda
+
+Can do this using stream. Refer:
+
+* https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Streams.html
+* https://docs.aws.amazon.com/lambda/latest/dg/with-ddb.html
