@@ -135,3 +135,23 @@ Can do this using stream. Refer:
 
 * https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Streams.html
 * https://docs.aws.amazon.com/lambda/latest/dg/with-ddb.html
+
+Notice the Policy and Role mentioned in https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Streams.Lambda.Tutorial.html
+
+S3 static web hosting: https://aws.amazon.com/getting-started/projects/build-serverless-web-app-lambda-apigateway-s3-dynamodb-cognito/module-1/
+
+Follow the guide, points to be noticed:
+
+* Edit policy, make it public
+
+> Click on Edit and uncheck:
+>
+> "Block new public bucket policies"
+>
+> "Block public and cross-account access if bucket has public policies"
+
+* Enable web hosting: https://docs.aws.amazon.com/AmazonS3/latest/userguide/HostingWebsiteOnS3Setup.html
+
+Result:
+
+![image](https://user-images.githubusercontent.com/37680968/140299236-a8026007-0cc5-47d6-94b4-ea754e1765d8.png)
