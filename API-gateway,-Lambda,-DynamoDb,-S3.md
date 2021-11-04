@@ -155,3 +155,24 @@ Follow the guide, points to be noticed:
 Result:
 
 ![image](https://user-images.githubusercontent.com/37680968/140299236-a8026007-0cc5-47d6-94b4-ea754e1765d8.png)
+
+Check event triggered by Dynamodb
+```
+public class DynamoTriggerHandler implements RequestHandler<DynamodbEvent, String> {
+    @Override
+    public String handleRequest(DynamodbEvent ddbEvent, Context context) {
+        LambdaLogger logger = context.getLogger();
+        logger.log("getting data...");
+        for (DynamodbStreamRecord record : ddbEvent.getRecords()) {
+            logger.log("record.getEventID(): " + record.getEventID());
+            logger.log("record.getEventName(): " + record.getEventName());
+            logger.log("record.getDynamodb().toString(): " + record.getDynamodb().toString());
+        }
+        return "Successfully processed " + ddbEvent.getRecords().size() + " records.";
+    }
+}
+```
+
+Result
+
+![image](https://user-images.githubusercontent.com/37680968/140305172-a7a0175c-fcfb-4645-b9bb-3a39ecf471a5.png)
