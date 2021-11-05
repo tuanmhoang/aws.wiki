@@ -176,3 +176,23 @@ public class DynamoTriggerHandler implements RequestHandler<DynamodbEvent, Strin
 Result
 
 ![image](https://user-images.githubusercontent.com/37680968/140305172-a7a0175c-fcfb-4645-b9bb-3a39ecf471a5.png)
+
+To create/write HTML file, need to add policies for lambda for example
+
+```
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Effect": "Allow",
+            "Resource": "*",
+            "Action": "sts:AssumeRole"
+        },
+        {
+            "Effect": "Allow",
+            "Action": "s3:*",
+            "Resource": "arn:aws:s3:::tuanmhoangproducts/*"
+        }
+    ]
+}
+```
