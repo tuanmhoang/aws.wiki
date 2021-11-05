@@ -196,3 +196,39 @@ To create/write HTML file, need to add policies for lambda for example
     ]
 }
 ```
+
+index.html in aws s3 displaying raw text: https://stackoverflow.com/questions/41662358/index-html-in-aws-s3-displaying-raw-text
+
+Solution: to add metata as `text/html`
+
+```
+try(InputStream inputStream = IOUtils.toInputStream(msgToWrite, StandardCharsets.UTF_8)) {
+    ObjectMetadata metadata = new ObjectMetadata();
+    metadata.setContentType("text/html");
+    metadata.addUserMetadata("title", "Product data");
+    s3Client.putObject(BUCKET_DIR_LOCATION,
+        HTML_FILE_NAME,
+        inputStream,
+        metadata
+    );
+} catch (AmazonS3Exception | IOException e) {
+    logger.log(String.format("Error while get object in directory: %s with fileName: %s, with exception %s",
+        BUCKET_DIR_LOCATION,
+        HTML_FILE_NAME,
+        e.getMessage())
+    );
+}
+```
+
+Amazon warns about
+```
+WARNING: No content length specified for stream data.  Stream contents will be buffered in memory and could result in out of memory errors.
+```
+
+Can try to add
+
+```
+metadata.setContentLength(htmlContentAsString.length());
+```
+
+Reference: https://stackoverflow.com/questions/32967067/s3-warning-no-content-length-specified-for-stream-data
