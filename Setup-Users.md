@@ -19,3 +19,13 @@ Once user created, go to Security Credentials tab to create access key. More det
 Should create IAM user with AdministratorAccess instead of using admin user.
 
 ![user_2](https://user-images.githubusercontent.com/37680968/135228370-d62269e9-02cd-42ba-9c72-be6fe5853e57.PNG)
+
+## 4. Change user in AWS CLI
+
+https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-profiles.html
+
+Can go to `config ` and `credentials` file then try to switch profile by using `export AWS_PROFILE=<selected user>`
+
+To get MFA: https://aws.amazon.com/premiumsupport/knowledge-center/authenticate-mfa-cli/
+
+Try `aws sts get-session-token --serial-number arn-of-the-mfa-device --token-code code-from-token`
